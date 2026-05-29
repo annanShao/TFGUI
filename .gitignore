@@ -1,0 +1,62 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.Python
+pip-wheel-metadata/
+
+# ===== 测试/类型/覆盖率 =====
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+
+# ===== macOS =====
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# ===== 模型权重 / 大文件（本地 grounder, MLX 量化等）=====
+models/
+*.safetensors
+*.gguf
+*.mlx
+*.bin
+*.pt
+*.onnx
+*.mlmodel
+*.mlpackage/
+
+# ===== 运行产物 / 采集数据 =====
+*.mov
+*.mp4
+captures/
+recordings/
+traces/
+*.log
+tmp/
+.cache/
+
+# ===== 密钥 / 环境 =====
+.env
+.env.*
+*.pem
+secrets/
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.swp
