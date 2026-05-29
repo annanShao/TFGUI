@@ -1,0 +1,21 @@
+[project]
+name = "tfgui"
+version = "0.1.0"
+description = "Fast/precise iOS GUI agent harness"
+requires-python = ">=3.12"
+dependencies = ["pillow>=10.0", "numpy>=1.26"]
+
+[project.optional-dependencies]
+grounding = ["mlx-vlm>=0.1.0"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+markers = ["device: 需连接活着的模拟器", "slow: 加载模型等慢测试"]
