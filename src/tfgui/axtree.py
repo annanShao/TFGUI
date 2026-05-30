@@ -15,12 +15,13 @@ def parse_maestro(node: dict, depth: int = 0) -> AXNode:
     a = node.get("attributes", {})
     label = a.get("accessibilityText") or a.get("title") or a.get("text") or a.get("value") or ""
     n = AXNode(
+        # NOTE: Maestro 层级无 UI 类型字段; role 暂存 resource-id 作代理, 待真实 role 源(XCTest)接入
         role=a.get("resource-id", "") or "",
         label=label,
         raw_label=label,
         value=a.get("value", ""),
         frame_pt=_parse_bounds(a.get("bounds", "")),
-        enabled=a.get("enabled") == "true",
+        enabled=a.get("enabled", "true") == "true",
     )
     n.children = [parse_maestro(c, depth + 1) for c in node.get("children", [])]
     return n
@@ -55,7 +56,8 @@ def quality_stats(nodes: list[AXNode]) -> dict:
     return {
         "total": len(nodes),
         "with_text": len(labeled),
-        "max_depth": _max_depth(nodes[0]) if nodes else 0,
+        # 取所有节点子树深度的最大值 = 根的子树深度 = 树高; 与列表顺序/过滤无关
+        "max_depth": max((_max_depth(n) for n in nodes), default=0),
         "glyph_icons": sum(1 for n in labeled if _has_pua_glyph(n.label)),
         "dup_labels": sum(1 for v in label_counts.values() if v > 1),
     }
