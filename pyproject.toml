@@ -8,6 +8,7 @@ dependencies = ["pillow>=10.0", "numpy>=1.26"]
 [project.optional-dependencies]
 grounding = ["mlx-vlm>=0.1.0"]
 dev = ["pytest>=8.0", "ruff>=0.5"]
+mac = ["pyobjc-framework-Quartz>=9.0"]
 
 [build-system]
 requires = ["setuptools>=68"]
