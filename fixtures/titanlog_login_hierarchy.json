@@ -54,25 +54,6 @@
           "selected" : "false",
           "checked" : "false"
         },
-        "children" : [ ],
-        "enabled" : true,
-        "focused" : false,
-        "checked" : false,
-        "selected" : false
-      }, {
-        "attributes" : {
-          "accessibilityText" : "",
-          "title" : "",
-          "value" : "",
-          "text" : "",
-          "hintText" : "",
-          "resource-id" : "",
-          "bounds" : "[0,0][402,874]",
-          "enabled" : "true",
-          "focused" : "false",
-          "selected" : "false",
-          "checked" : "false"
-        },
         "children" : [ {
           "attributes" : {
             "accessibilityText" : "",
@@ -263,7 +244,7 @@
                                       "text" : "",
                                       "hintText" : "",
                                       "resource-id" : "",
-                                      "bounds" : "[0,0][402,556]",
+                                      "bounds" : "[0,0][402,874]",
                                       "enabled" : "true",
                                       "focused" : "false",
                                       "selected" : "false",
@@ -277,7 +258,7 @@
                                         "text" : "",
                                         "hintText" : "",
                                         "resource-id" : "",
-                                        "bounds" : "[0,0][402,556]",
+                                        "bounds" : "[0,0][402,874]",
                                         "enabled" : "true",
                                         "focused" : "false",
                                         "selected" : "false",
@@ -291,7 +272,7 @@
                                           "text" : "",
                                           "hintText" : "",
                                           "resource-id" : "",
-                                          "bounds" : "[0,0][402,743]",
+                                          "bounds" : "[0,0][402,874]",
                                           "enabled" : "true",
                                           "focused" : "false",
                                           "selected" : "false",
@@ -305,7 +286,7 @@
                                             "text" : "",
                                             "hintText" : "",
                                             "resource-id" : "",
-                                            "bounds" : "[0,0][402,743]",
+                                            "bounds" : "[0,0][402,874]",
                                             "enabled" : "true",
                                             "focused" : "false",
                                             "selected" : "false",
@@ -965,7 +946,7 @@
                                               "text" : "",
                                               "hintText" : "",
                                               "resource-id" : "",
-                                              "bounds" : "[28,565][152,566]",
+                                              "bounds" : "[28,695][152,696]",
                                               "enabled" : "true",
                                               "focused" : "false",
                                               "selected" : "false",
@@ -984,7 +965,7 @@
                                               "text" : "",
                                               "hintText" : "",
                                               "resource-id" : "",
-                                              "bounds" : "[166,559][235,571]",
+                                              "bounds" : "[166,689][235,702]",
                                               "enabled" : "true",
                                               "focused" : "false",
                                               "selected" : "false",
@@ -998,7 +979,7 @@
                                                 "text" : "",
                                                 "hintText" : "",
                                                 "resource-id" : "",
-                                                "bounds" : "[166,559][235,571]",
+                                                "bounds" : "[166,689][235,702]",
                                                 "enabled" : "true",
                                                 "focused" : "false",
                                                 "selected" : "false",
@@ -1022,7 +1003,7 @@
                                               "text" : "",
                                               "hintText" : "",
                                               "resource-id" : "",
-                                              "bounds" : "[249,565][374,566]",
+                                              "bounds" : "[249,695][374,696]",
                                               "enabled" : "true",
                                               "focused" : "false",
                                               "selected" : "false",
@@ -1041,7 +1022,7 @@
                                               "text" : "",
                                               "hintText" : "",
                                               "resource-id" : "",
-                                              "bounds" : "[173,587][229,643]",
+                                              "bounds" : "[173,718][229,774]",
                                               "enabled" : "true",
                                               "focused" : "false",
                                               "selected" : "false",
@@ -1060,7 +1041,7 @@
                                               "text" : "",
                                               "hintText" : "",
                                               "resource-id" : "agreement-checkbox",
-                                              "bounds" : "[36,665][51,680]",
+                                              "bounds" : "[36,795][51,810]",
                                               "enabled" : "true",
                                               "focused" : "false",
                                               "selected" : "false",
@@ -1079,7 +1060,7 @@
                                               "text" : "",
                                               "hintText" : "",
                                               "resource-id" : "",
-                                              "bounds" : "[61,663][366,697]",
+                                              "bounds" : "[61,794][366,828]",
                                               "enabled" : "true",
                                               "focused" : "false",
                                               "selected" : "false",
@@ -1093,7 +1074,7 @@
                                                 "text" : "",
                                                 "hintText" : "",
                                                 "resource-id" : "",
-                                                "bounds" : "[61,663][366,697]",
+                                                "bounds" : "[61,794][366,828]",
                                                 "enabled" : "true",
                                                 "focused" : "false",
                                                 "selected" : "false",
@@ -1127,7 +1108,7 @@
                                           "text" : "0%",
                                           "hintText" : "",
                                           "resource-id" : "",
-                                          "bounds" : "[0,523][402,553]",
+                                          "bounds" : "[62,841][340,871]",
                                           "enabled" : "true",
                                           "focused" : "false",
                                           "selected" : "false",
@@ -1141,7 +1122,7 @@
                                             "text" : "",
                                             "hintText" : "",
                                             "resource-id" : "",
-                                            "bounds" : "[65,550][337,553]",
+                                            "bounds" : "[59,868][343,871]",
                                             "enabled" : "true",
                                             "focused" : "false",
                                             "selected" : "false",
@@ -1165,7 +1146,7 @@
                                           "text" : "0%",
                                           "hintText" : "",
                                           "resource-id" : "",
-                                          "bounds" : "[0,523][402,553]",
+                                          "bounds" : "[62,841][340,871]",
                                           "enabled" : "true",
                                           "focused" : "false",
                                           "selected" : "false",
@@ -1179,7 +1160,7 @@
                                             "text" : "",
                                             "hintText" : "",
                                             "resource-id" : "",
-                                            "bounds" : "[65,550][337,553]",
+                                            "bounds" : "[59,868][343,871]",
                                             "enabled" : "true",
                                             "focused" : "false",
                                             "selected" : "false",
@@ -1408,25 +1389,6 @@
         "focused" : false,
         "checked" : false,
         "selected" : false
-      }, {
-        "attributes" : {
-          "accessibilityText" : "",
-          "title" : "",
-          "value" : "",
-          "text" : "",
-          "hintText" : "",
-          "resource-id" : "",
-          "bounds" : "[0,0][402,874]",
-          "enabled" : "true",
-          "focused" : "false",
-          "selected" : "false",
-          "checked" : "false"
-        },
-        "children" : [ ],
-        "enabled" : true,
-        "focused" : false,
-        "checked" : false,
-        "selected" : false
       } ],
       "enabled" : true,
       "focused" : false,
@@ -1479,405 +1441,6 @@
           "focused" : false,
           "checked" : false,
           "selected" : false
-        }, {
-          "attributes" : {
-            "accessibilityText" : "",
-            "title" : "",
-            "value" : "",
-            "text" : "",
-            "hintText" : "",
-            "resource-id" : "",
-            "bounds" : "[0,556][402,874]",
-            "enabled" : "true",
-            "focused" : "false",
-            "selected" : "false",
-            "checked" : "false"
-          },
-          "children" : [ {
-            "attributes" : {
-              "accessibilityText" : "",
-              "title" : "",
-              "value" : "",
-              "text" : "",
-              "hintText" : "",
-              "resource-id" : "inputView",
-              "bounds" : "[4,556][397,874]",
-              "enabled" : "true",
-              "focused" : "false",
-              "selected" : "false",
-              "checked" : "false"
-            },
-            "children" : [ ],
-            "enabled" : true,
-            "focused" : false,
-            "checked" : false,
-            "selected" : false
-          } ],
-          "enabled" : true,
-          "focused" : false,
-          "checked" : false,
-          "selected" : false
-        } ],
-        "enabled" : true,
-        "focused" : false,
-        "checked" : false,
-        "selected" : false
-      }, {
-        "attributes" : {
-          "accessibilityText" : "",
-          "title" : "",
-          "value" : "",
-          "text" : "",
-          "hintText" : "",
-          "resource-id" : "",
-          "bounds" : "[0,0][402,874]",
-          "enabled" : "true",
-          "focused" : "false",
-          "selected" : "false",
-          "checked" : "false"
-        },
-        "children" : [ {
-          "attributes" : {
-            "accessibilityText" : "",
-            "title" : "",
-            "value" : "",
-            "text" : "",
-            "hintText" : "",
-            "resource-id" : "",
-            "bounds" : "[87,322][178,366]",
-            "enabled" : "true",
-            "focused" : "false",
-            "selected" : "false",
-            "checked" : "false"
-          },
-          "children" : [ {
-            "attributes" : {
-              "accessibilityText" : "",
-              "title" : "",
-              "value" : "",
-              "text" : "",
-              "hintText" : "",
-              "resource-id" : "",
-              "bounds" : "[87,322][186,366]",
-              "enabled" : "true",
-              "focused" : "false",
-              "selected" : "false",
-              "checked" : "false"
-            },
-            "children" : [ {
-              "attributes" : {
-                "accessibilityText" : "",
-                "title" : "",
-                "value" : "",
-                "text" : "",
-                "hintText" : "",
-                "resource-id" : "",
-                "bounds" : "[87,322][178,366]",
-                "enabled" : "true",
-                "focused" : "false",
-                "selected" : "false",
-                "checked" : "false"
-              },
-              "children" : [ {
-                "attributes" : {
-                  "accessibilityText" : "",
-                  "title" : "",
-                  "value" : "",
-                  "text" : "",
-                  "hintText" : "",
-                  "resource-id" : "",
-                  "bounds" : "[91,322][182,366]",
-                  "enabled" : "true",
-                  "focused" : "false",
-                  "selected" : "false",
-                  "checked" : "false"
-                },
-                "children" : [ {
-                  "attributes" : {
-                    "accessibilityText" : "",
-                    "title" : "",
-                    "value" : "",
-                    "text" : "",
-                    "hintText" : "",
-                    "resource-id" : "",
-                    "bounds" : "[87,322][186,366]",
-                    "enabled" : "true",
-                    "focused" : "false",
-                    "selected" : "false",
-                    "checked" : "false"
-                  },
-                  "children" : [ {
-                    "attributes" : {
-                      "accessibilityText" : "自动填充",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[91,322][182,366]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ {
-                      "attributes" : {
-                        "accessibilityText" : "",
-                        "title" : "",
-                        "value" : "",
-                        "text" : "",
-                        "hintText" : "",
-                        "resource-id" : "",
-                        "bounds" : "[107,335][166,353]",
-                        "enabled" : "true",
-                        "focused" : "false",
-                        "selected" : "false",
-                        "checked" : "false"
-                      },
-                      "children" : [ {
-                        "attributes" : {
-                          "accessibilityText" : "自动填充",
-                          "title" : "",
-                          "value" : "",
-                          "text" : "",
-                          "hintText" : "",
-                          "resource-id" : "",
-                          "bounds" : "[107,335][166,353]",
-                          "enabled" : "true",
-                          "focused" : "false",
-                          "selected" : "false",
-                          "checked" : "false"
-                        },
-                        "children" : [ ],
-                        "enabled" : true,
-                        "focused" : false,
-                        "checked" : false,
-                        "selected" : false
-                      } ],
-                      "enabled" : true,
-                      "focused" : false,
-                      "checked" : false,
-                      "selected" : false
-                    } ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  } ],
-                  "enabled" : true,
-                  "focused" : false,
-                  "checked" : false,
-                  "selected" : false
-                } ],
-                "enabled" : true,
-                "focused" : false,
-                "checked" : false,
-                "selected" : false
-              }, {
-                "attributes" : {
-                  "accessibilityText" : "返回",
-                  "title" : "",
-                  "value" : "",
-                  "text" : "",
-                  "hintText" : "",
-                  "resource-id" : "",
-                  "bounds" : "[56,326][92,362]",
-                  "enabled" : "true",
-                  "focused" : "false",
-                  "selected" : "false",
-                  "checked" : "false"
-                },
-                "children" : [ ],
-                "enabled" : true,
-                "focused" : false,
-                "checked" : false,
-                "selected" : false
-              }, {
-                "attributes" : {
-                  "accessibilityText" : "前进",
-                  "title" : "",
-                  "value" : "",
-                  "text" : "",
-                  "hintText" : "",
-                  "resource-id" : "",
-                  "bounds" : "[182,326][218,362]",
-                  "enabled" : "true",
-                  "focused" : "false",
-                  "selected" : "false",
-                  "checked" : "false"
-                },
-                "children" : [ ],
-                "enabled" : true,
-                "focused" : false,
-                "checked" : false,
-                "selected" : false
-              } ],
-              "enabled" : true,
-              "focused" : false,
-              "checked" : false,
-              "selected" : false
-            }, {
-              "attributes" : {
-                "accessibilityText" : "",
-                "title" : "",
-                "value" : "",
-                "text" : "",
-                "hintText" : "",
-                "resource-id" : "",
-                "bounds" : "[87,322][186,366]",
-                "enabled" : "true",
-                "focused" : "false",
-                "selected" : "false",
-                "checked" : "false"
-              },
-              "children" : [ {
-                "attributes" : {
-                  "accessibilityText" : "",
-                  "title" : "",
-                  "value" : "",
-                  "text" : "",
-                  "hintText" : "",
-                  "resource-id" : "",
-                  "bounds" : "[87,322][186,366]",
-                  "enabled" : "true",
-                  "focused" : "false",
-                  "selected" : "false",
-                  "checked" : "false"
-                },
-                "children" : [ {
-                  "attributes" : {
-                    "accessibilityText" : "",
-                    "title" : "",
-                    "value" : "",
-                    "text" : "",
-                    "hintText" : "",
-                    "resource-id" : "",
-                    "bounds" : "[87,322][186,366]",
-                    "enabled" : "true",
-                    "focused" : "false",
-                    "selected" : "false",
-                    "checked" : "false"
-                  },
-                  "children" : [ {
-                    "attributes" : {
-                      "accessibilityText" : "",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[87,322][186,366]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ {
-                      "attributes" : {
-                        "accessibilityText" : "",
-                        "title" : "",
-                        "value" : "",
-                        "text" : "",
-                        "hintText" : "",
-                        "resource-id" : "",
-                        "bounds" : "[87,322][186,366]",
-                        "enabled" : "true",
-                        "focused" : "false",
-                        "selected" : "false",
-                        "checked" : "false"
-                      },
-                      "children" : [ {
-                        "attributes" : {
-                          "accessibilityText" : "",
-                          "title" : "",
-                          "value" : "",
-                          "text" : "",
-                          "hintText" : "",
-                          "resource-id" : "",
-                          "bounds" : "[87,322][186,366]",
-                          "enabled" : "true",
-                          "focused" : "false",
-                          "selected" : "false",
-                          "checked" : "false"
-                        },
-                        "children" : [ ],
-                        "enabled" : true,
-                        "focused" : false,
-                        "checked" : false,
-                        "selected" : false
-                      } ],
-                      "enabled" : true,
-                      "focused" : false,
-                      "checked" : false,
-                      "selected" : false
-                    } ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  }, {
-                    "attributes" : {
-                      "accessibilityText" : "",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[87,322][186,366]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ {
-                      "attributes" : {
-                        "accessibilityText" : "",
-                        "title" : "",
-                        "value" : "",
-                        "text" : "",
-                        "hintText" : "",
-                        "resource-id" : "",
-                        "bounds" : "[87,322][186,366]",
-                        "enabled" : "true",
-                        "focused" : "false",
-                        "selected" : "false",
-                        "checked" : "false"
-                      },
-                      "children" : [ ],
-                      "enabled" : true,
-                      "focused" : false,
-                      "checked" : false,
-                      "selected" : false
-                    } ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  } ],
-                  "enabled" : true,
-                  "focused" : false,
-                  "checked" : false,
-                  "selected" : false
-                } ],
-                "enabled" : true,
-                "focused" : false,
-                "checked" : false,
-                "selected" : false
-              } ],
-              "enabled" : true,
-              "focused" : false,
-              "checked" : false,
-              "selected" : false
-            } ],
-            "enabled" : true,
-            "focused" : false,
-            "checked" : false,
-            "selected" : false
-          } ],
-          "enabled" : true,
-          "focused" : false,
-          "checked" : false,
-          "selected" : false
         } ],
         "enabled" : true,
         "focused" : false,
@@ -1916,425 +1479,7 @@
           "selected" : "false",
           "checked" : "false"
         },
-        "children" : [ {
-          "attributes" : {
-            "accessibilityText" : "",
-            "title" : "",
-            "value" : "",
-            "text" : "",
-            "hintText" : "",
-            "resource-id" : "",
-            "bounds" : "[0,556][402,874]",
-            "enabled" : "true",
-            "focused" : "false",
-            "selected" : "false",
-            "checked" : "false"
-          },
-          "children" : [ {
-            "attributes" : {
-              "accessibilityText" : "",
-              "title" : "",
-              "value" : "",
-              "text" : "",
-              "hintText" : "",
-              "resource-id" : "",
-              "bounds" : "[0,556][402,874]",
-              "enabled" : "true",
-              "focused" : "false",
-              "selected" : "false",
-              "checked" : "false"
-            },
-            "children" : [ {
-              "attributes" : {
-                "accessibilityText" : "",
-                "title" : "",
-                "value" : "",
-                "text" : "",
-                "hintText" : "",
-                "resource-id" : "",
-                "bounds" : "[0,556][402,874]",
-                "enabled" : "true",
-                "focused" : "false",
-                "selected" : "false",
-                "checked" : "false"
-              },
-              "children" : [ {
-                "attributes" : {
-                  "accessibilityText" : "",
-                  "title" : "",
-                  "value" : "",
-                  "text" : "",
-                  "hintText" : "",
-                  "resource-id" : "",
-                  "bounds" : "[0,556][402,874]",
-                  "enabled" : "true",
-                  "focused" : "false",
-                  "selected" : "false",
-                  "checked" : "false"
-                },
-                "children" : [ ],
-                "enabled" : true,
-                "focused" : false,
-                "checked" : false,
-                "selected" : false
-              } ],
-              "enabled" : true,
-              "focused" : false,
-              "checked" : false,
-              "selected" : false
-            } ],
-            "enabled" : true,
-            "focused" : false,
-            "checked" : false,
-            "selected" : false
-          }, {
-            "attributes" : {
-              "accessibilityText" : "",
-              "title" : "",
-              "value" : "",
-              "text" : "",
-              "hintText" : "",
-              "resource-id" : "",
-              "bounds" : "[0,573][402,874]",
-              "enabled" : "true",
-              "focused" : "false",
-              "selected" : "false",
-              "checked" : "false"
-            },
-            "children" : [ {
-              "attributes" : {
-                "accessibilityText" : "听写",
-                "title" : "",
-                "value" : "",
-                "text" : "",
-                "hintText" : "",
-                "resource-id" : "dictation",
-                "bounds" : "[325,805][393,874]",
-                "enabled" : "false",
-                "focused" : "false",
-                "selected" : "false",
-                "checked" : "false"
-              },
-              "children" : [ ],
-              "enabled" : false,
-              "focused" : false,
-              "checked" : false,
-              "selected" : false
-            } ],
-            "enabled" : true,
-            "focused" : false,
-            "checked" : false,
-            "selected" : false
-          }, {
-            "attributes" : {
-              "accessibilityText" : "",
-              "title" : "",
-              "value" : "",
-              "text" : "",
-              "hintText" : "",
-              "resource-id" : "",
-              "bounds" : "[4,573][397,816]",
-              "enabled" : "true",
-              "focused" : "false",
-              "selected" : "false",
-              "checked" : "false"
-            },
-            "children" : [ {
-              "attributes" : {
-                "accessibilityText" : "",
-                "title" : "",
-                "value" : "",
-                "text" : "",
-                "hintText" : "",
-                "resource-id" : "",
-                "bounds" : "[4,573][397,816]",
-                "enabled" : "true",
-                "focused" : "false",
-                "selected" : "false",
-                "checked" : "false"
-              },
-              "children" : [ {
-                "attributes" : {
-                  "accessibilityText" : "",
-                  "title" : "",
-                  "value" : "",
-                  "text" : "",
-                  "hintText" : "",
-                  "resource-id" : "",
-                  "bounds" : "[4,573][397,816]",
-                  "enabled" : "true",
-                  "focused" : "false",
-                  "selected" : "false",
-                  "checked" : "false"
-                },
-                "children" : [ {
-                  "attributes" : {
-                    "accessibilityText" : "",
-                    "title" : "",
-                    "value" : "",
-                    "text" : "",
-                    "hintText" : "",
-                    "resource-id" : "UIKeyboardLayoutStar Preview",
-                    "bounds" : "[4,573][397,816]",
-                    "enabled" : "true",
-                    "focused" : "false",
-                    "selected" : "false",
-                    "checked" : "false"
-                  },
-                  "children" : [ {
-                    "attributes" : {
-                      "accessibilityText" : "1",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[7,580][137,636]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  }, {
-                    "attributes" : {
-                      "accessibilityText" : "2",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[137,580][267,636]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  }, {
-                    "attributes" : {
-                      "accessibilityText" : "3",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[267,580][397,636]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  }, {
-                    "attributes" : {
-                      "accessibilityText" : "4",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[7,636][137,692]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  }, {
-                    "attributes" : {
-                      "accessibilityText" : "5",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[137,636][267,692]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  }, {
-                    "attributes" : {
-                      "accessibilityText" : "6",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[267,636][397,692]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  }, {
-                    "attributes" : {
-                      "accessibilityText" : "7",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[7,692][137,748]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  }, {
-                    "attributes" : {
-                      "accessibilityText" : "8",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[137,692][267,748]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  }, {
-                    "attributes" : {
-                      "accessibilityText" : "9",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[267,692][397,748]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  }, {
-                    "attributes" : {
-                      "accessibilityText" : "Shift",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[7,748][137,804]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  }, {
-                    "attributes" : {
-                      "accessibilityText" : "0",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[137,748][267,804]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  }, {
-                    "attributes" : {
-                      "accessibilityText" : "删除",
-                      "title" : "",
-                      "value" : "",
-                      "text" : "",
-                      "hintText" : "",
-                      "resource-id" : "",
-                      "bounds" : "[267,748][397,804]",
-                      "enabled" : "true",
-                      "focused" : "false",
-                      "selected" : "false",
-                      "checked" : "false"
-                    },
-                    "children" : [ ],
-                    "enabled" : true,
-                    "focused" : false,
-                    "checked" : false,
-                    "selected" : false
-                  } ],
-                  "enabled" : true,
-                  "focused" : false,
-                  "checked" : false,
-                  "selected" : false
-                } ],
-                "enabled" : true,
-                "focused" : false,
-                "checked" : false,
-                "selected" : false
-              } ],
-              "enabled" : true,
-              "focused" : false,
-              "checked" : false,
-              "selected" : false
-            } ],
-            "enabled" : true,
-            "focused" : false,
-            "checked" : false,
-            "selected" : false
-          } ],
-          "enabled" : true,
-          "focused" : false,
-          "checked" : false,
-          "selected" : false
-        } ],
+        "children" : [ ],
         "enabled" : true,
         "focused" : false,
         "checked" : false,
@@ -2426,13 +1571,13 @@
           },
           "children" : [ {
             "attributes" : {
-              "accessibilityText" : "01:16",
+              "accessibilityText" : "15:20",
               "title" : "",
               "value" : "",
               "text" : "",
               "hintText" : "",
               "resource-id" : "",
-              "bounds" : "[52,22][95,42]",
+              "bounds" : "[51,22][96,42]",
               "enabled" : "true",
               "focused" : "false",
               "selected" : "false",
