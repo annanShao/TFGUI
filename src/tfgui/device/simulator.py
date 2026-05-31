@@ -78,119 +78,143 @@ class SimulatorBackend:
     # injector A — CGEvent into Simulator window
     # ------------------------------------------------------------------
 
-    def _get_simulator_window_rect(self) -> tuple[float, float, float, float] | None:
-        """Return (x, y, w, h) in screen points of the Simulator window, or None."""
+    def _device_screen_rect(self) -> tuple[float, float, float, float] | None:
+        """Return (x, y, w, h) in screen points of the DEVICE SCREEN inside the
+        Simulator window, via the macOS Accessibility API.
+
+        This is exact — no title-bar/letterbox guessing.  The device screen is the
+        Simulator-window descendant (an ``AXGroup``) whose aspect ratio matches the
+        device's (1206:2622).  Requires the controlling app (terminal) to have macOS
+        Accessibility permission.
+        """
         try:
             import Quartz  # type: ignore[import]
+            from ApplicationServices import (  # type: ignore[import]
+                AXUIElementCopyAttributeValue,
+                AXUIElementCreateApplication,
+                AXValueGetValue,
+            )
         except ImportError:
-            log.warning("pyobjc-framework-Quartz not installed; CGEvent unavailable.")
+            log.warning("pyobjc Quartz/ApplicationServices missing; CGEvent unavailable.")
             return None
 
-        window_list = Quartz.CGWindowListCopyWindowInfo(
+        wl = Quartz.CGWindowListCopyWindowInfo(
             Quartz.kCGWindowListOptionOnScreenOnly
             | Quartz.kCGWindowListExcludeDesktopElements,
             Quartz.kCGNullWindowID,
         )
-        best: dict | None = None
+        pid = None
         best_area = -1.0
-        for info in window_list:
+        for info in wl:
             if info.get("kCGWindowOwnerName") != "Simulator":
                 continue
-            bounds = info.get("kCGWindowBounds")
-            if bounds is None:
-                continue
-            area = bounds["Width"] * bounds["Height"]
-            if area > best_area:
-                best_area = area
-                best = bounds
-
-        if best is None:
-            log.warning("Simulator window not found in window list.")
+            b = info.get("kCGWindowBounds")
+            if b and b["Width"] * b["Height"] > best_area:
+                best_area = b["Width"] * b["Height"]
+                pid = info.get("kCGWindowOwnerPID")
+        if pid is None:
+            log.warning("Simulator window not found.")
             return None
 
-        return (
-            float(best["X"]),
-            float(best["Y"]),
-            float(best["Width"]),
-            float(best["Height"]),
-        )
+        app = AXUIElementCreateApplication(pid)
+
+        def _attr(el, name):
+            err, val = AXUIElementCopyAttributeValue(el, name, None)
+            return val if err == 0 else None
+
+        def _rect(el):
+            pos, size = _attr(el, "AXPosition"), _attr(el, "AXSize")
+            if pos is None or size is None:
+                return None
+            ok1, p = AXValueGetValue(pos, 1, None)  # 1 = kAXValueCGPointType
+            ok2, s = AXValueGetValue(size, 2, None)  # 2 = kAXValueCGSizeType
+            return (p.x, p.y, s.width, s.height) if (ok1 and ok2) else None
+
+        target_aspect = _DEVICE_W_PX / _DEVICE_H_PX
+        best = None
+        best_d = 1e9
+
+        def _walk(el):
+            nonlocal best, best_d
+            r = _rect(el)
+            if r and r[2] > 100 and r[3] > 100 and _attr(el, "AXRole") == "AXGroup":
+                asp = r[2] / r[3] if r[3] else 0
+                d = abs(asp - target_aspect)
+                if d < best_d:
+                    best_d, best = d, r
+            for c in _attr(el, "AXChildren") or []:
+                _walk(c)
+
+        for w in _attr(app, "AXWindows") or []:
+            _walk(w)
+        if best is None or best_d > 0.05:
+            log.warning("Device screen AXGroup not found (best_d=%.3f).", best_d)
+            return None
+        return best
 
     def _tap_cgevent(self, p: Point) -> None:
-        """Post a left-click CGEvent at the screen position corresponding to *p*."""
+        """Post a left-click CGEvent at the screen position corresponding to *p*
+        (device pixels), using the exact AX device-screen rect."""
         import Quartz  # type: ignore[import]
 
-        rect = self._get_simulator_window_rect()
+        rect = self._device_screen_rect()
         if rect is None:
-            raise RuntimeError("Cannot locate Simulator window for CGEvent tap.")
+            raise RuntimeError("Cannot locate device screen for CGEvent tap.")
 
-        win_x, win_y, win_w, win_h = rect
-        content_x = win_x
-        content_y = win_y + _TITLEBAR_H_PT
-        content_w = win_w
-        content_h = win_h - _TITLEBAR_H_PT
-
-        sx = content_w / _DEVICE_W_PX
-        sy = content_h / _DEVICE_H_PX
-
-        screen_x = content_x + p.x * sx
-        screen_y = content_y + p.y * sy
+        x0, y0, w, h = rect
+        screen_x = x0 + p.x * (w / _DEVICE_W_PX)
+        screen_y = y0 + p.y * (h / _DEVICE_H_PX)
         loc = Quartz.CGPoint(screen_x, screen_y)
 
+        # A mouse-MOVE before the click is REQUIRED for the Simulator to register a
+        # synthetic tap (verified empirically on macOS 26 — move+down+up lands,
+        # down+up alone is silently dropped).
+        ev_move = Quartz.CGEventCreateMouseEvent(
+            None, Quartz.kCGEventMouseMoved, loc, Quartz.kCGMouseButtonLeft
+        )
         ev_down = Quartz.CGEventCreateMouseEvent(
-            None,
-            Quartz.kCGEventLeftMouseDown,
-            loc,
-            Quartz.kCGMouseButtonLeft,
+            None, Quartz.kCGEventLeftMouseDown, loc, Quartz.kCGMouseButtonLeft
         )
         ev_up = Quartz.CGEventCreateMouseEvent(
-            None,
-            Quartz.kCGEventLeftMouseUp,
-            loc,
-            Quartz.kCGMouseButtonLeft,
+            None, Quartz.kCGEventLeftMouseUp, loc, Quartz.kCGMouseButtonLeft
         )
+        Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev_move)
+        time.sleep(0.03)
         Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev_down)
-        time.sleep(0.05)
+        time.sleep(0.06)
         Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev_up)
 
-    def _calibrate_cgevent(self) -> None:
-        """Test CGEvent by firing a tap and checking if the screen changed."""
-        # Bring Simulator to front first (required for CGEvent to land)
+    def ensure_foreground(self) -> None:
+        """Bring the Simulator window to the front (required before CGEvent taps)."""
         subprocess.run(
             ["osascript", "-e", 'tell application "Simulator" to activate'],
             capture_output=True,
         )
-        time.sleep(0.3)
 
+    def _calibrate_cgevent(self) -> None:
+        """Decide whether CGEvent injection is usable, WITHOUT depending on screen
+        content: the controlling app must have macOS Accessibility permission
+        (``AXIsProcessTrusted``) and the device screen must be locatable via AX.
+        """
         try:
-            before = Image.open(io.BytesIO(self.capture().pixels_png))
-            # Tap a known-interactive point: phone field
-            test_point = Point(_DEVICE_W_PX // 2, 1165)
-            self._tap_cgevent(test_point)
-            time.sleep(0.8)
-            after = Image.open(io.BytesIO(self.capture().pixels_png))
-
-            bw, bh = before.size
-            b2 = before.crop((0, int(bh * 0.6), bw, bh))
-            a2 = after.crop((0, int(bh * 0.6), bw, bh))
-
-            from tfgui.imaging import changed_ratio
-
-            ratio = changed_ratio(b2, a2)
-            if ratio > 0.1:
-                log.info("CGEvent calibration: OK (changed_ratio=%.3f)", ratio)
-                self._cgevent_ok = True
-            else:
-                log.warning(
-                    "CGEvent calibration: tap did not register (changed_ratio=%.3f). "
-                    "Terminal may lack macOS Accessibility permission. "
-                    "Falling back to Maestro.",
-                    ratio,
-                )
-                self._cgevent_ok = False
-                # Dismiss keyboard if it accidentally appeared slightly
-        except Exception as exc:
-            log.warning("CGEvent calibration failed (%s); using Maestro.", exc)
+            from ApplicationServices import AXIsProcessTrusted  # type: ignore[import]
+        except ImportError:
+            log.warning("ApplicationServices missing; CGEvent unavailable, using Maestro.")
             self._cgevent_ok = False
+            return
+
+        trusted = bool(AXIsProcessTrusted())
+        rect = self._device_screen_rect()
+        self._cgevent_ok = trusted and rect is not None
+        if self._cgevent_ok:
+            self.ensure_foreground()
+            log.info("CGEvent injector ready (trusted + device screen %s).", rect)
+        else:
+            log.warning(
+                "CGEvent unavailable (trusted=%s, device_screen_found=%s); using Maestro.",
+                trusted,
+                rect is not None,
+            )
 
     # ------------------------------------------------------------------
     # injector B — Maestro coordinate tap (proven to work)
