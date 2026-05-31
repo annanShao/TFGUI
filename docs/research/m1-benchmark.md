@@ -17,8 +17,8 @@
 | AX `maestro hierarchy`（TitanLog 登录页） | **4497ms**（p50 3856 / max 6959，n=5） | 慢且高方差；M1 仅作基线 |
 | Grounder 全分辨率（Qwen2.5-VL-7B-4bit） | **8177ms**（4102 prompt tokens） | 4/4 目标命中 |
 | Grounder 降分辨率（长边 1024） | **1456ms**（689 tokens） | 3/4 命中；**5.6× 提速** |
-| 注入 CGEvent | 待权限（需 Ghostty 辅助功能） | 生效后应 ~ms 级 |
-| 注入 Maestro（兜底） | **4737ms/次** | CLI 冷启动，不可用 |
+| 注入 CGEvent | **226ms/次**（热态） | AX 精确定位设备屏 + mouse-move 前置；**已打通，比 Maestro 快 21×** |
+| 注入 Maestro（兜底） | 4737ms/次 | CLI 冷启动，不用 |
 
 ## 2. 核心对比：AX 通道 vs 视觉通道（TitanLog 登录页，同一屏）
 
@@ -39,13 +39,22 @@
 3. **RN 病灶真机坐实**：glyph_icons=4、dup_labels=11，与 spec 预测一致。
 4. **注入是当前唯一卡点**：CGEvent 需 Ghostty 辅助功能权限；Maestro 4.7s/次不可用。
 
-## 4. 单步延迟估算（视觉快循环，降分辨率 grounder）
-截图 151ms + grounder 1456ms + 注入（CGEvent ~ms，待权限）+ 验证 diff ~150ms ≈ **~1.8s/步**
-- vs Maestro 仅 AX dump 就 4.5s/步 → 即便未优化的视觉循环，单步 ≈ Maestro 的"光读一次树"。
-- 冲亚秒路径（M2）：更小的 GUI 专用 grounder / AX-frame 直出（命中清晰时免模型）/ 进一步降分辨率。
+## 4. 单步延迟（端到端实测，视觉快循环）
+**已用 `scripts/demo_loop.py` 端到端实跑**：回主屏 → grounder 视觉定位 TitanLog Dev 图标 → CGEvent 点击启动 → 验证。**动作落地 changed_ratio=0.855（app 成功启动，纯视觉、无 idb、无 AX）**。
+
+| 阶段 | 热态 | demo(含首次校准) |
+|---|---|---|
+| 观测·截图 | 151ms | 287ms |
+| 定位·grounder(降分辨率) | 1456ms | 1733ms |
+| 操作·CGEvent tap | 226ms | 680ms(含校准) |
+| 验证·截图+diff | ~150ms | 269ms |
+| **单步合计** | **~2.0s** | ~3.0s |
+
+- vs Maestro 仅 AX dump 就 4.5s/步 → **未优化的完整视觉循环已 ≈ Maestro 光读一次树**。
+- grounder（1.5–1.7s）是剩余大头。冲亚秒（M2）：更小 GUI 专用 grounder / 缓存设备屏矩形(削 tap 到 ~100ms) / AX-frame 直出(命中清晰免模型)。
 
 ## 5. 待补（M1 收口项）
-- [ ] CGEvent 授权后重测 + 窗口坐标校准 → 打通端到端视觉快循环
+- [x] CGEvent 注入打通（AX 精确校准 + mouse-move，226ms/步）+ 端到端视觉快循环跑通（`scripts/demo_loop.py`，app 启动 changed_ratio 0.855）
 - [ ] 四法定位对比（AX中心 / 激活点 / hit-test几何 / 视觉）命中率表 —— 登录页先做；**富数据主面板（需后端+登录）做"整卡 vs 心形图标"嵌套难例**
 - [ ] grounder 选型：MLX 转 UI-Venus-8B / Holo1.5-7B 与 Qwen2.5-VL 对比
 - [ ] XCTest runner 地基（亚秒 AX + 免权限注入 + 真机同引擎）→ M2
